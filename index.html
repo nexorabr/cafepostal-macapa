@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Empório Café Postal · Macapá</title>
+<meta name="description" content="Empório Café Postal em Macapá: cafés, doces e salgados. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--ink:#1d1710;--sol:#f4c20d;--papel:#f6efe0;--selo:#b3321f;--muted:#5b4e3c;--m:22px}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;background:var(--papel);color:var(--ink);font-size:17px;line-height:1.55}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Syne,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.w{padding:0 var(--m);max-width:1180px;margin:0 auto}
+section{padding:72px 0}
+.rot{font:700 12px/1 Karla;letter-spacing:.16em;text-transform:uppercase;color:var(--selo);margin-bottom:14px}
+.escuro .rot,.sol .rot{color:var(--ink)}
+.escuro .rot{color:var(--sol)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--ink);color:var(--sol);font:700 16px Karla;text-decoration:none;border:2px solid var(--ink);border-radius:4px}
+.btn.sol{background:var(--sol);color:var(--ink);border-color:var(--sol)}
+.btn.vazio{background:transparent;color:var(--ink)}
+/* barra */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--papel)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:16px}
+.bar b{font:800 17px Syne;letter-spacing:-.01em;color:var(--sol)}
+.bar .btn{min-height:42px;padding:0 18px;font-size:14px}
+/* hero */
+.hero{padding:0;background:var(--sol)}
+.hero .foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero .tx{padding:40px var(--m) 52px;max-width:1180px;margin:0 auto}
+.hero h1{font-size:clamp(46px,13vw,104px);margin-bottom:18px}
+.hero p{font-size:19px;max-width:30em;margin-bottom:28px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.sel{display:inline-block;border:2px solid var(--ink);padding:8px 14px;font:700 12px Karla;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px;transform:rotate(-2deg)}
+/* faixa */
+.faixa{background:var(--ink);color:var(--papel);padding:0;border-top:6px dotted var(--sol)}
+.faixa .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.faixa div{padding:26px 6px}
+.faixa b{display:block;font:800 clamp(26px,7vw,46px) Syne;color:var(--sol);line-height:1}
+.faixa span{font-size:13px;opacity:.85}
+/* vitrine */
+.vit h2{font-size:clamp(34px,9vw,64px);margin-bottom:34px}
+.cards{display:grid;gap:34px}
+.card{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.card .pic{border-bottom:2px solid var(--ink)}
+.card img{width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.card .c{padding:22px 22px 26px}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p{color:var(--muted);margin-bottom:18px}
+.card .btn{min-height:48px}
+/* frase */
+.sol{background:var(--sol)}
+.frase p{font:800 clamp(30px,8.4vw,66px)/1.06 Syne;letter-spacing:-.02em;max-width:16em}
+/* loja */
+.loja .g{display:grid;gap:30px}
+.loja img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--ink)}
+.loja h2{font-size:clamp(34px,9vw,60px);margin-bottom:18px}
+.loja p{margin-bottom:14px;max-width:34em}
+.end{border-top:2px dashed var(--ink);padding-top:16px;margin-top:22px;font-weight:700}
+/* galeria */
+.escuro{background:var(--ink);color:var(--papel)}
+.gal h2{font-size:clamp(34px,9vw,60px);margin-bottom:30px}
+.gal .gr{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal figure{position:relative}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal figure.l{grid-column:1/-1}.gal figure.l img{aspect-ratio:16/11}
+.gal figcaption{font:700 13px Karla;margin-top:8px;letter-spacing:.04em;color:var(--sol)}
+/* depoimento */
+.dep blockquote{font:700 clamp(21px,5.4vw,32px)/1.3 Karla;max-width:30em;padding-left:20px;border-left:6px solid var(--selo)}
+.dep cite{display:block;margin-top:20px;font:700 15px Karla;font-style:normal;color:var(--muted)}
+.dep h2{font-size:clamp(30px,8vw,52px);margin-bottom:30px}
+/* pedido */
+.ped{background:var(--sol)}
+.ped h2{font-size:clamp(34px,9vw,60px);margin-bottom:12px}
+.ped .sub{margin-bottom:26px;max-width:30em}
+[data-pedido]{background:var(--papel);border:2px solid var(--ink);padding:24px;box-shadow:8px 8px 0 var(--ink);max-width:640px}
+fieldset{border:0;padding:0;display:grid;gap:10px;margin-bottom:20px}
+legend{font:800 22px Syne;margin-bottom:12px}
+[data-pedido] label:has(input[type=checkbox]){display:flex;align-items:center;padding:0 16px;border:2px solid var(--ink);background:#fff;font-weight:500}
+[data-pedido] label:has(input[type=checkbox]:checked){background:var(--ink);color:var(--sol)}
+[data-pedido] label:has(:focus-visible){outline:3px solid var(--selo);outline-offset:2px}
+[data-pedido] input[type=text]{border:2px solid var(--ink);background:#fff;padding:0 14px;font-family:Karla;margin:8px 0 18px;border-radius:0}
+[data-msg]{font-size:15px;background:#fff;border:2px dashed var(--ink);padding:14px;margin-bottom:18px;color:var(--muted)}
+/* duvidas */
+.duv h2{font-size:clamp(34px,9vw,60px);margin-bottom:28px}
+.duv details{border-top:2px solid var(--ink);padding:0}
+.duv details:last-child{border-bottom:2px solid var(--ink)}
+.duv summary{font:800 20px Syne;padding:12px 0}
+.duv details p{padding:0 0 20px;max-width:34em;color:var(--muted)}
+/* horario */
+.hor h2{font-size:clamp(34px,9vw,60px);margin-bottom:24px}
+.hor ul{list-style:none;padding:0;max-width:520px;margin-bottom:26px}
+.hor li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--papel);opacity:.95}
+.hor li b{color:var(--sol)}
+.hor p{margin-bottom:22px}
+footer{background:var(--ink);color:var(--papel);padding:34px var(--m) 130px;font-size:14px;border-top:1px solid #3b3022}
+/* fixo */
+.fixo{position:fixed;left:var(--m);right:var(--m);bottom:16px;z-index:30;transform:translateY(170%);transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fixo.on{transform:none}
+@media(min-width:900px){
+ section{padding:110px 0}
+ .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:600px}
+ .hero .foto{order:2;position:relative;min-height:600px}.hero .foto .pic{position:absolute;inset:0}.hero .foto img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+ .hero .tx{padding:80px 50px 80px max(var(--m),calc((100vw - 1180px)/2));max-width:none;align-self:center}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .loja .g{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:60px}
+ .gal .gr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gal figure.l{grid-column:span 2}.gal figure.l img{aspect-ratio:auto;height:100%}
+ .fixo{display:none}
+}
+</style></head><body>
+<header class="bar"><div class="w"><b>Empório Café Postal</b><a class="btn sol" data-btn data-botao-topo href="#pedido">Fazer pedido</a></div></header>
+
+<section class="hero" style="padding:0">
+ <div class="foto" data-entra="foto"><div class="pic"><img src="img/hero.jpg" alt="Doce com cappuccino servidos na mesa do Empório Café Postal" width="1200" height="584" fetchpriority="high"></div></div>
+ <div class="tx">
+  <div class="sel" data-abre="0">Macapá · todo dia, 15h às 20h</div>
+  <h1 data-abre="1">Seu café das três da tarde.</h1>
+  <p data-abre="2">Cappuccino, doces, tortinhas e milkshake no Empório Café Postal. Escolha o que vai hoje e mande o pedido pelo WhatsApp.</p>
+  <div class="acoes" data-cta-topo data-abre="3"><a class="btn" data-btn href="#pedido">Montar meu pedido</a><a class="btn vazio" data-btn href="#vitrine">Ver o que tem</a></div>
+ </div>
+</section>
+
+<div class="faixa"><div class="w"><div><b>4,5</b><span>nota no Google</span></div><div><b>592</b><span>avaliações</span></div><div><b>15h</b><span>às 20h, todo dia</span></div></div></div>
+
+<section class="vit" id="vitrine"><div class="w">
+ <p class="rot">A vitrine</p><h2>O que vai na bandeja hoje</h2>
+ <div class="cards">
+  <article class="card"><div data-entra="foto"><div class="pic"><img src="img/doce.jpg" alt="Doce coberto de chantilly com cacau" width="1000" height="850" loading="lazy"></div></div><div class="c"><h3>Doce da tarde</h3><p>Para quem quer um doce com cappuccino do lado, sem pressa.</p><a class="btn" data-btn href="https://wa.me/5596981296492?text=Oi%2C%20Emp%C3%B3rio%20Caf%C3%A9%20Postal!%20Vim%20pelo%20site%20e%20quero%20pedir%20o%20doce%20com%20cappuccino.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article>
+  <article class="card"><div data-entra="foto"><div class="pic"><img src="img/tortinha.jpg" alt="Tortinhas servidas em cesta de arame" width="1000" height="850" loading="lazy"></div></div><div class="c"><h3>Tortinhas na cesta</h3><p>Chegam na cesta, com um potinho para acompanhar. Boas para dividir.</p><a class="btn" data-btn href="https://wa.me/5596981296492?text=Oi%2C%20Emp%C3%B3rio%20Caf%C3%A9%20Postal!%20Vim%20pelo%20site%20e%20quero%20pedir%20as%20tortinhas%20na%20cesta.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article>
+  <article class="card"><div data-entra="foto"><div class="pic"><img src="img/cafe.jpg" alt="Café com borda de grãos" width="1000" height="850" loading="lazy" style="object-position:50% 70%"></div></div><div class="c"><h3>Café com borda de grãos</h3><p>Para quem quer o café com cara de presente, na xícara de sempre.</p><a class="btn" data-btn href="https://wa.me/5596981296492?text=Oi%2C%20Emp%C3%B3rio%20Caf%C3%A9%20Postal!%20Vim%20pelo%20site%20e%20quero%20pedir%20o%20caf%C3%A9%20com%20borda%20de%20gr%C3%A3os.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article>
+  <article class="card"><div data-entra="foto"><div class="pic"><img src="img/milk.jpg" alt="Milkshake com calda de chocolate" width="900" height="1100" loading="lazy" style="object-position:50% 40%"></div></div><div class="c"><h3>Milkshake de chocolate</h3><p>Com calda de chocolate. Para fechar o passeio com algo gelado.</p><a class="btn" data-btn href="https://wa.me/5596981296492?text=Oi%2C%20Emp%C3%B3rio%20Caf%C3%A9%20Postal!%20Vim%20pelo%20site%20e%20quero%20pedir%20o%20milkshake.%20O%20que%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir este</a></div></article>
+ </div>
+</div></section>
+
+<section class="sol frase"><div class="w"><p class="rot">A casa</p><p data-palavras>Uma mesa, um café e a tarde inteira pela frente. É isso que a gente guarda para você.</p></div></section>
+
+<section class="loja"><div class="w g">
+ <div data-entra="foto"><div class="pic"><img src="img/loja.jpg" alt="Frente do Empório Café Postal, com mesas na calçada" width="1200" height="675" loading="lazy"></div></div>
+ <div><p class="rot">A loja</p><h2>Chegue, sente e peça.</h2>
+  <p>Mesas do lado de fora, no Centro de Macapá. É só chegar de tarde e escolher o que vai na mesa.</p>
+  <p>Prefere não sair de casa? Monte o pedido aqui no site e a mensagem já vai pronta para o nosso WhatsApp.</p>
+  <p class="end">R. Odilardo Silva, 2364 · Central, Macapá-AP</p>
+  <div class="acoes" style="margin-top:22px"><a class="btn" data-btn href="https://maps.google.com/?cid=16638642080276280422" target="_blank" rel="noopener">Ver no mapa</a></div></div>
+</div></section>
+
+<section class="escuro gal"><div class="w"><p class="rot">Da mesa</p><h2>Alguns dos pedidos que saem da cozinha</h2>
+ <div class="gr">
+  <figure class="l" data-entra="sobe"><img src="img/capp.jpg" alt="Cappuccino com arte no leite" width="1200" height="800" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+  <figure><img src="img/choc.jpg" alt="Chocolate quente com marshmallow" width="900" height="1100" loading="lazy" style="object-position:20% 50%"><figcaption>Chocolate quente com marshmallow</figcaption></figure>
+  <figure><img src="img/dadinho.jpg" alt="Dadinhos de tapioca" width="900" height="600" loading="lazy" style="object-position:55% 50%"><figcaption>Dadinhos de tapioca</figcaption></figure>
+  <figure class="l" data-entra="sobe"><img src="img/cesta.jpg" alt="Cesta de tortinhas" width="1200" height="700" loading="lazy"><figcaption>Tortinhas e o potinho de acompanhamento</figcaption></figure>
+  <figure><img src="img/geleia.jpg" alt="Potinho de acompanhamento" width="800" height="600" loading="lazy"><figcaption>O potinho da mesa</figcaption></figure>
+  <figure><img src="img/hero.jpg" alt="Doce e cappuccino lado a lado" width="1200" height="584" loading="lazy" style="object-position:20% 50%"><figcaption>Doce e cappuccino</figcaption></figure>
+ </div></div></section>
+
+<section class="dep"><div class="w"><p class="rot">Quem já foi</p><h2>Quem deu 5 estrelas</h2>
+ <blockquote data-entra="sobe">Adoro esse lugar e vou sempre que posso!<br>A empadinha de palmito é maravilhosa, assim como os dadinhos de tapioca.<br>Todas as bebidas que provei (Submarino, Chocolate Quente com Marshmellow, Frappe de ovomaltine…) estavam perfeitas!<br>O atendimento é sempre muito gentil e rápido<cite>Laura C., no Google</cite></blockquote>
+</div></section>
+
+<section class="ped" id="pedido"><div class="w"><p class="rot">Monte o pedido</p><h2>Escolha e mande no WhatsApp</h2><p class="sub">Marque o que quer. A mensagem se escreve sozinha e abre pronta na conversa com a loja.</p>
+ <form data-pedido="5596981296492" data-oi="Oi, Empório Café Postal! Vim pelo site e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="O que tem hoje e qual o valor?">
+  <fieldset><legend>O que vai hoje?</legend>
+   <label><input type="checkbox" value="um cappuccino" checked>Cappuccino</label>
+   <label><input type="checkbox" value="um doce">Doce da tarde</label>
+   <label><input type="checkbox" value="tortinhas na cesta">Tortinhas na cesta</label>
+   <label><input type="checkbox" value="dadinhos de tapioca">Dadinhos de tapioca</label>
+   <label><input type="checkbox" value="empadinha de palmito">Empadinha de palmito</label>
+   <label><input type="checkbox" value="um milkshake">Milkshake</label>
+   <label><input type="checkbox" value="um chocolate quente com marshmallow">Chocolate quente com marshmallow</label>
+  </fieldset>
+  <label for="det">Algum detalhe? (opcional)</label><input id="det" type="text" maxlength="160" placeholder="Para quando, para quantas pessoas">
+  <p data-msg aria-live="polite">Oi, Empório Café Postal! Vim pelo site e quero fazer um pedido.</p>
+  <a class="btn" data-btn data-envia href="https://wa.me/5596981296492" target="_blank" rel="noopener" style="width:100%">Enviar no WhatsApp</a>
+ </form></div></section>
+
+<section class="duv"><div class="w"><p class="rot">Dúvidas</p><h2>Antes de pedir</h2>
+ <details><summary>Como faço o pedido?</summary><p>Marque os itens em "Monte o pedido" e toque em enviar. A conversa abre no WhatsApp com tudo escrito.</p></details>
+ <details><summary>Quanto custa?</summary><p>Os valores a gente passa na conversa, no dia, junto com o que tem disponível.</p></details>
+ <details><summary>Vocês entregam?</summary><p>Pergunte no WhatsApp. É só avisar o endereço na mensagem.</p></details>
+ <details><summary>Qual o horário?</summary><p>Todos os dias, das 15h às 20h.</p></details>
+ <details><summary>Dá para ir aí?</summary><p>Dá sim. Estamos na R. Odilardo Silva, 2364, no Centro de Macapá.</p></details>
+</div></section>
+
+<section class="escuro hor"><div class="w"><p class="rot">Horário e endereço</p><h2>Abertos todas as tardes</h2>
+ <ul><li>Segunda a sexta<b>15h às 20h</b></li><li>Sábado<b>15h às 20h</b></li><li>Domingo<b>15h às 20h</b></li></ul>
+ <p>R. Odilardo Silva, 2364 · Central, Macapá-AP · 68900-151</p>
+ <div class="acoes"><a class="btn sol" data-btn href="#pedido">Fazer pedido</a><a class="btn sol" data-btn href="https://www.instagram.com/emporiocafepostal" target="_blank" rel="noopener" style="background:transparent;color:var(--sol)">@emporiocafepostal</a></div>
+</div></section>
+<footer>Empório Café Postal · Macapá-AP</footer>
+<a class="btn sol fixo" data-btn href="#pedido">Fazer pedido</a>
+<script>(function(){var f=document.querySelector('.fixo');function s(){f.classList.toggle('on',scrollY>700)}addEventListener('scroll',s,{passive:true});s()})()</script>
+<script src="kit.js" defer></script>
+</body></html>
